@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trend Hacker</title>
+<meta name="claude:search" content="Чёрное приложение-справочник Trend Hacker: 120+ профессий и ниш в 15 индустриях (продажи, логистика, ресейл, ритейл, психология, традиционная медицина, эзотерика, монтаж видео и другие) с доходом в найме и на заказах по 10 странам. Для каждой профессии есть линии спроса 2020–2026, сложность, шаги процесса, сайты вакансий и налоговые режимы страны. Похоже на трекер трендов и карту зарплат.">
+<style>
+:root{color-scheme:dark;--bg:#000;--p:#0e0e10;--p2:#18181c;--ln:#25252b;--ink:#f1f1f3;--mut:#8d8d96;--red:#ff4a3d;--blu:#5fb0d6;--grn:#6fd68c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.08;margin:0}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}}
+aside{border-right:1px solid var(--ln);background:var(--p);position:sticky;top:0;height:100vh;overflow-y:auto;padding:16px 10px}
+@media(max-width:900px){aside{position:static;height:auto;max-height:50vh;border-right:0;border-bottom:1px solid var(--ln)}}
+.logo{display:flex;align-items:center;gap:8px;padding:0 6px 12px}
+.logo b{background:var(--red);color:#fff;padding:2px 8px;border-radius:3px;font-size:13px}
+.logo span{font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:600}
+.tr details{border-radius:6px}
+.tr summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 8px;border-radius:6px;font-weight:500;min-height:40px}
+.tr summary::-webkit-details-marker{display:none}
+.tr summary:hover{background:var(--p2)}
+.tr summary i{width:10px;height:10px;border-radius:50%;flex:none}
+.tr summary em{margin-left:auto;font-style:normal;color:var(--mut);font-size:12px}
+.tr summary.on{background:var(--p2)}
+.tr ul{list-style:none;margin:0 0 6px;padding:0 0 0 18px}
+.tr li button{display:block;width:100%;text-align:start;background:none;border:0;padding:6px 8px;border-radius:5px;cursor:pointer;color:var(--mut);font-size:13.5px;line-height:1.3}
+.tr li button:hover{color:var(--ink);background:var(--p2)}
+.tr li button.on{color:#fff;background:#2a1513}
+</style>
+<div class="app">
+<aside>
+<div class="logo"><b>TH</b><span>Trend Hacker</span></div>
+<div class="tr" id="tree"></div>
+</aside>
+<main>
+
+<style>
+.hd{padding:22px 22px 14px;border-bottom:1px solid var(--ln)}
+.hd h1{font-size:clamp(28px,4vw,44px);max-width:22ch}
+.hd p{color:var(--mut);margin:8px 0 0;max-width:75ch}
+.hd small{display:block;color:var(--mut);font-size:13px;margin-top:6px}
+.ctl{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--ln);padding:10px 22px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.ctl label{display:flex;gap:7px;align-items:center;color:var(--mut);font-size:13.5px}
+.ctl select,.ctl input[type=search]{background:var(--p2);border:1px solid var(--ln);border-radius:6px;padding:8px 10px;font-size:16px;min-height:42px;color:var(--ink)}
+.ctl input[type=search]{width:190px}
+.ctl input[type=range]{accent-color:var(--red);width:110px}
+.seg{display:flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden}
+.seg button{background:var(--p);border:0;padding:8px 13px;min-height:42px;cursor:pointer;color:var(--mut);font-size:14px}
+.seg button.on{background:var(--ink);color:#000}
+</style>
+<div class="hd">
+<h1 id="title">Все профессии и ниши: найм, заказы и спрос по странам</h1>
+<p id="lead">Выбери страну и формат работы. Нажми на профессию, чтобы увидеть доход, шаги процесса и сравнение с другими странами.</p>
+<small>Цифры — экспертные оценки на конец 2026 года, а не официальная статистика: базовые суммы для Германии пересчитаны индексом зарплат страны. Доход на заказах указан для тех, кто делает дело хорошо.</small>
+</div>
+<div class="ctl">
+<label>Страна <select id="cty"></select></label>
+<div class="seg" id="mode"><button data-m="all" class="on">Всё</button><button data-m="hire">Найм</button><button data-m="ord">Заказы и свой бизнес</button></div>
+<div class="seg" id="fmt"><button data-f="all" class="on">Любой</button><button data-f="o">Онлайн</button><button data-f="l">Локально</button></div>
+<label>Сложность до <input type="range" id="dmax" min="1" max="10" value="10"><b id="dv">10</b></label>
+<label>Сортировка <select id="sort"><option value="g">рост спроса</option><option value="h">потолок дохода</option><option value="w">зарплата в найме</option><option value="m">быстрый старт</option><option value="d">самые простые</option></select></label>
+<label><input type="search" id="q" placeholder="Поиск: таро, логист, монтаж…" aria-label="Поиск"></label>
+</div>
+
+<style>
+.sec{padding:20px 22px}
+.sec>h2{font-size:26px;margin-bottom:4px}
+.sec>.m{color:var(--mut);font-size:14px;margin:0 0 12px}
+.ind{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.ind button{background:var(--p);border:1px solid var(--ln);border-radius:10px;padding:12px;text-align:start;cursor:pointer;display:grid;gap:4px}
+.ind button:hover,.ind button.on{border-color:#555}
+.ind b{font-size:15px}
+.ind span{font-size:12.5px;color:var(--mut)}
+.ind .g{font-size:20px;font-weight:700}
+.ind svg{width:100%;height:30px}
+</style>
+<section class="sec" id="indS">
+<h2>Индустрии: куда течёт спрос</h2>
+<p class="m">Средний индекс спроса по профессиям индустрии, 2020–2026. Цифра — изменение за 3 года.</p>
+<div class="ind" id="ind"></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;padding:0 22px 20px}
+@media(max-width:1200px){.two{grid-template-columns:minmax(0,1fr)}}
+.pan{background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:16px}
+.pan h2{font-size:22px;margin-bottom:4px}
+.pan .m{color:var(--mut);font-size:13.5px;margin:0}
+#ch{width:100%;height:360px;display:block;margin-top:8px}
+#ch text{fill:var(--mut);font-size:12px}
+#det h3{font-size:25px;margin:2px 0 8px}
+.tag{display:inline-block;font-size:12px;color:var(--mut);border:1px solid var(--ln);border-radius:20px;padding:1px 9px;margin-right:4px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.kv div{background:var(--p2);border-radius:8px;padding:9px 11px}
+.kv b{display:block;font-size:19px}
+.kv span{font-size:12.5px;color:var(--mut)}
+.split{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:4px 0 2px}
+.split i{background:var(--blu)}.split u{background:var(--red);flex:1}
+.lg{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}
+.st{list-style:none;margin:10px 0 0;padding:0;counter-reset:s}
+.st li{display:grid;grid-template-columns:24px minmax(0,1fr) 84px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--ln);font-size:14.5px}
+.st li::before{counter-increment:s;content:counter(s);color:var(--mut);font-size:12.5px}
+.dl{height:7px;background:var(--p2);border-radius:4px;overflow:hidden}
+.dl i{display:block;height:100%;background:var(--red)}
+.inf{font-size:14px;margin:10px 0 0;color:var(--mut)}
+.inf b{color:var(--ink);font-weight:600}
+.warn{font-size:13.5px;background:#1d1310;border:1px solid #3a2420;border-radius:8px;padding:8px 10px;margin-top:10px}
+.cmp{margin-top:14px}
+.cmp h4{margin:0 0 6px;font-size:14px;font-weight:600}
+.cr{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:8px;align-items:center;font-size:13px;padding:3px 0}
+.cr .b{height:8px;background:var(--p2);border-radius:4px;position:relative}
+.cr .b i{position:absolute;left:0;top:0;bottom:0;background:var(--blu);border-radius:4px}
+.cr .b u{position:absolute;left:0;top:0;bottom:0;background:var(--red);opacity:.6;border-radius:4px}
+.cr.me{color:#fff;font-weight:600}
+.cr span:last-child{text-align:end;color:var(--mut)}
+</style>
+<div class="two">
+<section class="pan">
+<h2 id="cht">Линии спроса</h2>
+<p class="m">Индекс интереса и найма, 0–100. Наведи на линию, нажми, чтобы открыть профессию.</p>
+<svg id="ch" role="img" aria-label="Линии спроса по профессиям"></svg>
+</section>
+<section class="pan" id="det"></section>
+</div>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:start;font-weight:500;color:var(--mut);font-size:12.5px;padding:8px;border-bottom:1px solid var(--ln);white-space:nowrap;cursor:pointer}
+td{padding:9px 8px;border-bottom:1px solid var(--ln);vertical-align:middle}
+tr.r{cursor:pointer}tr.r:hover,tr.r.sel{background:var(--p2)}
+td.n b{display:block;font-weight:600}td.n span{color:var(--mut);font-size:12.5px}
+td.num{white-space:nowrap}
+.mini{width:70px;height:8px;display:flex;border-radius:4px;overflow:hidden;background:var(--p2)}
+.mini i{background:var(--blu)}.mini u{background:var(--red);flex:1}
+.spk{width:76px;height:22px;vertical-align:middle}
+.up{color:var(--grn)}.dn{color:var(--red)}
+</style>
+<section class="sec">
+<h2 id="cnt">Профессии</h2>
+<p class="m">Синий — доля людей в найме, красный — на заказах и в своём деле.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Профессия</th><th>Найм, €/мес</th><th>Заказы, €/мес</th><th>Найм / заказы</th><th>Сложн.</th><th>Старт</th><th>Спрос</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+
+<style>
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.ag .pan h3{font-size:20px;margin-bottom:6px}
+.ag ul{margin:0;padding-left:18px;font-size:14px}
+.ag li{margin:3px 0}
+.ag .k{color:var(--red);font-weight:600;font-size:13.5px;margin-top:8px}
+.src{color:var(--mut);font-size:13.5px;padding:10px 22px 40px}
+.src a{color:var(--blu)}
+</style>
+<section class="sec">
+<h2>Как алгоритмы платформ решают, кого показывать</h2>
+<p class="m">Сигналы, которые меряет платформа. Делай контент и профиль под них.</p>
+<div class="ag" id="ag"></div>
+</section>
+<div class="src">Проверить живыми данными: спрос в поиске — <a href="https://trends.google.com">Google Trends</a>, растущие темы — <a href="https://explodingtopics.com">Exploding Topics</a>, выручка онлайн-проектов — <a href="https://www.indiehackers.com/products">Indie Hackers</a>, зарплаты — <a href="https://www.glassdoor.com">Glassdoor</a> и <a href="https://www.levels.fyi">Levels.fyi</a>, мировая статистика — <a href="https://ourworldindata.org">Our World in Data</a>, официальные зарплаты ЕС — <a href="https://ec.europa.eu/eurostat">Eurostat</a>.</div>
+</main>
+</div>
+
+<!--DATA-->
+<script src="data.js"></script>
+<!--/DATA-->
+<script>
+{
+const C=window.COUNTRIES,I=window.INDUSTRIES;
+const A=[
+["YouTube",["CTR обложки","Удержание, особенно первые 30 секунд","Время на платформе после твоего ролика","Возвращаются ли зрители"],"Обложка и первые 30 секунд — половина успеха."],
+["TikTok и Shorts",["Досмотр до конца и повторы","Свайп в первые 1–2 секунды","Репосты и сохранения важнее лайков","Сначала показ малой группе, потом шире"],"Хук в первую секунду, 15–40 секунд."],
+["Instagram Reels",["Отправки в директ — сильнейший сигнал","Время просмотра","Сохранения","Перезалив чужого контента режут"],"Делай то, что хочется переслать другу."],
+["LinkedIn",["Комментарии в первый час","Время на посте","Посты без внешних ссылок получают больше охвата","Экспертиза автора по теме"],"История + вывод, ссылку — в комментарий."],
+["Google и AI-поиск",["Полный ответ на запрос","Опыт и экспертиза автора","Упоминания на других сайтах","Чёткая структура для цитирования AI"],"Отвечай на конкретные вопросы клиентов."],
+["Upwork, Fiverr, Kwork",["Скорость ответа","Отзывы и повторные клиенты","Ключевые слова профиля","Короткий буст новым профилям"],"Узкий профиль под одну услугу продаёт лучше."],
+["Маркетплейсы (Amazon, WB, Ozon)",["Конверсия карточки в заказ","Скорость продаж и остатки","Отзывы и рейтинг","Внутренняя реклама разгоняет органику"],"Фото и первые 3 строки карточки решают."],
+["Telegram",["Нет ленты рекомендаций: рост через репосты и рекламу в каналах","Охват поста к подписчикам","Вовлечённость в комментариях"],"Покупай рекламу в каналах своей ниши."]];
+
+const all=[];
+I.forEach(g=>g.p.forEach(a=>all.push({g:g.n,gid:g.id,c:g.c,n:a[0],f:a[1],hw:a[2],lo:a[3],hi:a[4],hs:a[5],d:a[6],m:a[7],cost:a[8],t3:a[9],ch:a[10],st:a[11].split('|').map(s=>s.split(':')),rule:a[12]})));
+// 3 точки (2020, 2023, 2026) -> 7 лет, плавно
+const tr=t=>{const[a,b,c]=t;return [0,1,2,3,4,5,6].map(x=>{const u=x/3-1;return Math.round(b+(c-a)/2*u+((a+c)/2-b)*u*u)})};
+all.forEach(x=>{x.t=tr(x.t3);x.gr=x.t3[2]-x.t3[1]});
+const Y=[2020,2021,2022,2023,2024,2025,2026];
+let ci=0,mode="all",fmt="all",curG=null,sel=null,hov=null;
+try{const s=localStorage.getItem('th_c');if(s&&C.some(c=>c.id==s))ci=C.findIndex(c=>c.id==s)}catch(e){}
+const $=i=>document.getElementById(i);
+const r50=v=>Math.round(v/50)*50;
+const K=x=>C[ci].i;
+function hire(x,c=C[ci]){return x.hw?r50(x.hw*c.i):0}
+function ord(x,c=C[ci]){const k=x.f=="l"?c.i:x.f=="h"?.4+.6*c.i:.7+.3*c.i;return [r50(x.lo*k),r50(x.hi*k)]}
+const fm=v=>v>=1000?(v/1000).toLocaleString('ru',{maximumFractionDigits:1})+'k':String(v);
+const fmtL={o:"онлайн, клиенты по миру",l:"локально",h:"онлайн + локально"};
+
+$('cty').innerHTML=C.map((c,i)=>`<option value="${i}">${c.n}</option>`).join('');
+$('cty').value=ci;
+$('ag').innerHTML=A.map(a=>`<div class="pan"><h3>${a[0]}</h3><ul>${a[1].map(x=>`<li>${x}</li>`).join('')}</ul><div class="k">${a[2]}</div></div>`).join('');
+
+function tree(){
+ $('tree').innerHTML=`<details open><summary class="${curG?'':'on'}" data-g=""><i style="background:#fff"></i>Все индустрии<em>${all.length}</em></summary></details>`+I.map(g=>`<details${curG==g.id?' open':''}><summary class="${curG==g.id?'on':''}" data-g="${g.id}"><i style="background:${g.c}"></i>${g.n}<em>${g.p.length}</em></summary><ul>${all.filter(x=>x.gid==g.id).map(x=>`<li><button data-n="${all.indexOf(x)}" class="${sel===x?'on':''}">${x.n}</button></li>`).join('')}</ul></details>`).join('');
+}
+function list(){
+ const q=$('q').value.toLowerCase().trim(),dm=+$('dmax').value,s=$('sort').value;
+ let L=all.filter(x=>(!curG||x.gid==curG)&&x.d<=dm&&(fmt=="all"||x.f==fmt||x.f=="h")&&(mode=="all"||(mode=="hire"?x.hw>0&&x.hs>0:x.hi>0&&x.hs<100))&&(!q||(x.n+' '+x.g+' '+x.ch+' '+x.st.map(s=>s[0]).join(' ')).toLowerCase().includes(q)));
+ const f={g:(a,b)=>b.gr-a.gr,h:(a,b)=>ord(b)[1]-ord(a)[1],w:(a,b)=>hire(b)-hire(a),m:(a,b)=>a.m-b.m,d:(a,b)=>a.d-b.d}[s];
+ return L.sort(f);
+}
+const spk=(t,c,w=76,h=22)=>`<svg class="spk" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="${c}" stroke-width="2" points="${t.map((v,i)=>`${(i*w/6).toFixed(1)},${(h-2-v*(h-4)/100).toFixed(1)}`).join(' ')}"/></svg>`;
+function inds(){
+ $('ind').innerHTML=I.map(g=>{const P=all.filter(x=>x.gid==g.id);const avg=Y.map((_,i)=>Math.round(P.reduce((s,x)=>s+x.t[i],0)/P.length));const gr=avg[6]-avg[3];const top=Math.max(...P.map(x=>ord(x)[1]));
+ return `<button data-g="${g.id}" class="${curG==g.id?'on':''}"><b style="color:${g.c}">${g.n}</b><span class="g ${gr>=0?'up':'dn'}">${gr>=0?'+':''}${gr}</span>${spk(avg,g.c,200,30)}<span>${P.length} профессий · потолок до ${fm(top)} €/мес</span></button>`}).join('');
+}
+function table(L){
+ const c=C[ci];
+ $('cnt').textContent=`${curG?I.find(g=>g.id==curG).n:'Все профессии'} — ${L.length} · ${c.n}`;
+ $('tb').innerHTML=L.map(x=>{const o=ord(x),h=hire(x);return `<tr class="r${sel===x?' sel':''}" data-n="${all.indexOf(x)}"><td class="n"><b>${x.n}</b><span>${x.g} · ${fmtL[x.f]}</span></td><td class="num">${h?fm(h):'—'}</td><td class="num">${x.hi?fm(o[0])+'–'+fm(o[1]):'—'}</td><td><div class="mini" title="${x.hs}% в найме"><i style="width:${x.hs}%"></i><u></u></div></td><td>${x.d}/10</td><td class="num">${x.m?x.m+' мес':'сразу'}</td><td class="num">${spk(x.t,x.c)} <span class="${x.gr>=0?'up':'dn'}">${x.gr>=0?'+':''}${x.gr}</span></td></tr>`}).join('')||'<tr><td colspan="7">Ничего не подходит под фильтры</td></tr>';
+}
+function det(x){
+ if(!x){$('det').innerHTML='<h2>Выбери профессию</h2><p class="m">Слева в дереве, на графике или в таблице.</p>';return}
+ const c=C[ci],o=ord(x),h=hire(x);
+ const mx=Math.max(...C.map(k=>Math.max(hire(x,k),ord(x,k)[1])))||1;
+ $('det').innerHTML=`<span class="tag">${x.g}</span><span class="tag">${fmtL[x.f]}</span><h3>${x.n}</h3>
+ <div class="kv"><div><b>${h?fm(h)+' €':'почти нет'}</b><span>зарплата в найме, ${c.n}</span></div><div><b>${x.hi?fm(o[0])+'–'+fm(o[1])+' €':'—'}</b><span>на заказах / своё дело</span></div><div><b>${x.d}/10</b><span>сложность</span></div><div><b>${x.m?x.m+' мес':'сразу'} · ${x.cost?fm(x.cost)+' €':'≈0 €'}</b><span>до первых денег · вложения</span></div></div>
+ <div class="lg"><span>Найм ${x.hs}%</span><span>Заказы и своё дело ${100-x.hs}%</span></div><div class="split"><i style="width:${x.hs}%"></i><u></u></div>
+ <ol class="st">${x.st.map(s=>`<li><span>${s[0]}</span><div class="dl" title="сложность ${s[1]}/10"><i style="width:${s[1]*10}%"></i></div></li>`).join('')}</ol>
+ <p class="inf"><b>Откуда клиенты и работодатели:</b> ${x.ch}</p>
+ <p class="inf"><b>Вакансии в стране (${c.n}):</b> ${c.jobs}<br><b>Заказы:</b> ${c.fl}<br><b>Налоги:</b> ${c.tax}</p>
+ ${x.rule?`<div class="warn">${x.rule}</div>`:''}
+ <div class="cmp"><h4>Сравнение по странам, €/мес</h4><div class="lg"><span>синий — найм, красный — потолок на заказах</span></div>
+ ${C.map((k,i)=>{const hh=hire(x,k),oo=ord(x,k)[1];return `<div class="cr${i==ci?' me':''}"><span>${k.n}</span><div class="b"><u style="width:${oo/mx*100}%"></u><i style="width:${hh/mx*100}%"></i></div><span>${hh?fm(hh):'—'} / ${oo?fm(oo):'—'}</span></div>`}).join('')}</div>`;
+}
+function chart(L){
+ const svg=$('ch'),W=svg.clientWidth||600,H=360,p={l:30,r:14,t:16,b:24};
+ const X=i=>p.l+i*(W-p.l-p.r)/6,Yv=v=>p.t+(100-v)*(H-p.t-p.b)/100;
+ const S=L.slice(0,curG?30:18);
+ $('cht').textContent=curG?'Спрос: '+I.find(g=>g.id==curG).n:'Спрос: топ-18 по текущей сортировке';
+ let g=[0,25,50,75,100].map(v=>`<line x1="${p.l}" x2="${W-p.r}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="#222"/><text x="2" y="${Yv(v)+4}">${v}</text>`).join('');
+ g+=Y.map((y,i)=>`<text x="${X(i)}" y="${H-5}" text-anchor="middle">${y}</text>`).join('');
+ const act=hov||sel;
+ if(act&&!S.includes(act))S.push(act);
+ g+=S.map(x=>{const on=act===x,pts=x.t.map((v,i)=>X(i).toFixed(1)+','+Yv(v).toFixed(1)).join(' '),n=all.indexOf(x);return `<polyline fill="none" stroke="${x.c}" stroke-width="${on?4:1.8}" opacity="${act&&!on?.15:.9}" points="${pts}"/><polyline data-n="${n}" fill="none" stroke="transparent" stroke-width="14" points="${pts}" style="cursor:pointer"/>`}).join('');
+ if(act){const lab=act.n.length>40?act.n.slice(0,39)+'…':act.n;g+=`<text x="${W-p.r-4}" y="${Math.max(14,Yv(act.t[6])-10)}" text-anchor="end" style="fill:${act.c};font-size:13px;font-weight:700">${lab}</text>`}
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+function draw(){const L=list();tree();inds();table(L);chart(L);det(sel)}
+function pick(x){sel=x;if(x&&curG&&x.gid!=curG)curG=x.gid;draw();if(innerWidth<1200)$('det').scrollIntoView({behavior:'smooth',block:'start'})}
+$('tree').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(b){pick(all[+b.dataset.n]);return}const s=e.target.closest('summary');if(s){curG=s.dataset.g||null;setTimeout(draw,0)}});
+$('ind').addEventListener('click',e=>{const b=e.target.closest('button');if(b){curG=curG==b.dataset.g?null:b.dataset.g;draw()}});
+$('cty').addEventListener('change',()=>{ci=+$('cty').value;try{localStorage.setItem('th_c',C[ci].id)}catch(e){}draw()});
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;[...$('mode').children].forEach(x=>x.classList.toggle('on',x===b));draw()});
+$('fmt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fmt=b.dataset.f;[...$('fmt').children].forEach(x=>x.classList.toggle('on',x===b));draw()});
+['q','dmax','sort'].forEach(i=>$(i).addEventListener('input',()=>{$('dv').textContent=$('dmax').value;draw()}));
+$('tb').addEventListener('click',e=>{const r=e.target.closest('tr[data-n]');if(r)pick(all[+r.dataset.n])});
+$('ch').addEventListener('click',e=>{const n=e.target.dataset&&e.target.dataset.n;if(n!=null)pick(all[+n])});
+$('ch').addEventListener('mouseover',e=>{const n=e.target.dataset&&e.target.dataset.n;if(n!=null&&hov!==all[+n]){hov=all[+n];chart(list())}});
+$('ch').addEventListener('mouseleave',()=>{hov=null;chart(list())});
+sel=all.find(x=>x.n.startsWith('Таролог'));
+const ro=new ResizeObserver(()=>chart(list()));ro.observe($('ch'));
+draw();
+}
+</script>
+</body>
+</html>

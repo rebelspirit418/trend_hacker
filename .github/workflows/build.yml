@@ -1,0 +1,18 @@
+name: build
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "launcher/**", "build.py"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.22" }
+      - run: python3 build.py
+      - uses: actions/upload-artifact@v4
+        with: { name: TrendHacker, path: dist/ }
