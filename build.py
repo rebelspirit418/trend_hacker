@@ -5,6 +5,8 @@ root = pathlib.Path(__file__).parent
 html = (root/"src/app.html").read_text(encoding="utf-8")
 data = (root/"src/data.js").read_text(encoding="utf-8")
 html = re.sub(r"<!--DATA-->.*?<!--/DATA-->", lambda m: "<script>\n"+data+"\n</script>", html, flags=re.S)
+test = (root/"src/test.js").read_text(encoding="utf-8")
+html = re.sub(r"<!--TEST-->.*?<!--/TEST-->", lambda m: "<script>\n"+test+"\n</script>", html, flags=re.S)
 (root/"dist").mkdir(exist_ok=True)
 (root/"dist/trend_hacker.html").write_text(html, encoding="utf-8")
 (root/"launcher/app.html").write_text(html, encoding="utf-8")
