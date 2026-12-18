@@ -7,6 +7,12 @@ data = (root/"src/data.js").read_text(encoding="utf-8")
 html = re.sub(r"<!--DATA-->.*?<!--/DATA-->", lambda m: "<script>\n"+data+"\n</script>", html, flags=re.S)
 test = (root/"src/test.js").read_text(encoding="utf-8")
 html = re.sub(r"<!--TEST-->.*?<!--/TEST-->", lambda m: "<script>\n"+test+"\n</script>", html, flags=re.S)
+radar = (root/"src/radar.js").read_text(encoding="utf-8")
+html = re.sub(r"<!--RADAR-->.*?<!--/RADAR-->", lambda m: "<script>\n"+radar+"\n</script>", html, flags=re.S)
+v = root/"vendor"
+vend = "".join("<script>"+(v/f).read_text(encoding="utf-8")+"</script>\n" for f in ["d3-array.min.js","d3-geo.min.js","topojson-client.min.js"])
+vend += "<script>window.WORLD="+(v/"countries-110m.json").read_text(encoding="utf-8")+"</script>\n"
+html = html.replace("<!--VENDOR-->", vend, 1)
 (root/"dist").mkdir(exist_ok=True)
 (root/"dist/trend_hacker.html").write_text(html, encoding="utf-8")
 (root/"launcher/app.html").write_text(html, encoding="utf-8")

@@ -24,7 +24,7 @@ aside{border-right:1px solid var(--ln);background:var(--p);position:sticky;top:0
 @media(max-width:900px){aside{position:static;height:auto;max-height:50vh;border-right:0;border-bottom:1px solid var(--ln)}}
 .logo{display:flex;align-items:center;gap:8px;padding:0 6px 12px}
 .logo b{background:var(--red);color:#fff;padding:2px 8px;border-radius:3px;font-size:13px}
-.tstbtn{display:block;width:100%;text-align:start;background:var(--red);color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:0 0 12px;cursor:pointer;font-weight:600;min-height:44px}.tstbtn small{display:block;font-weight:400;opacity:.85;font-size:12.5px}
+.tstbtn{display:block;width:100%;text-align:start;background:var(--red);color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:0 0 12px;cursor:pointer;font-weight:600;min-height:44px}.tstbtn.rdr{background:#123a52}.tstbtn small{display:block;font-weight:400;opacity:.85;font-size:12.5px}
 .logo span{font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:600}
 .tr details{border-radius:6px}
 .tr summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 8px;border-radius:6px;font-weight:500;min-height:40px}
@@ -41,6 +41,7 @@ aside{border-right:1px solid var(--ln);background:var(--p);position:sticky;top:0
 <div class="app">
 <aside>
 <div class="logo"><b>TH</b><span>Trend Hacker</span></div>
+<button class="tstbtn rdr" data-radar>Радар заказов на видео <small>живые заказы, страны, бюджеты, кого наняли</small></button>
 <button class="tstbtn" data-test>Пройти тест: какая профессия моя <small><span data-qn>1000</span> вопросов, A/B/C/D</small></button>
 <div class="tr" id="tree"></div>
 </aside>
@@ -63,7 +64,7 @@ aside{border-right:1px solid var(--ln);background:var(--p);position:sticky;top:0
 <div class="hd">
 <h1 id="title">Все профессии и ниши: найм, заказы и спрос по странам</h1>
 <p id="lead">Выбери страну и формат работы. Нажми на профессию, чтобы увидеть доход, шаги процесса и сравнение с другими странами.</p>
-<p><button class="tb" data-test style="margin-top:10px">Не знаешь, что выбрать? Пройди тест на <span data-qn>1000</span> вопросов</button></p>
+<p><button class="tb" data-radar style="margin-top:10px">Радар живых заказов на видео</button> <button class="tb" data-test style="margin-top:10px">Не знаешь, что выбрать? Пройди тест на <span data-qn>1000</span> вопросов</button></p>
 <small>Цифры — экспертные оценки на конец 2026 года, а не официальная статистика: базовые суммы для Германии пересчитаны индексом зарплат страны. Доход на заказах указан для тех, кто делает дело хорошо.</small>
 </div>
 <div class="ctl">
@@ -201,6 +202,40 @@ td.num{white-space:nowrap}
 .rcard p{margin:6px 0;font-size:14px}.ok{color:#b9e8c5}.no{color:#ffb1a8}
 @media(max-width:600px){.rr{grid-template-columns:minmax(0,1fr) 44px}.rr .rb{grid-column:1/-1;order:3}}
 </style>
+<style>
+#radar{position:fixed;inset:0;z-index:50;background:#000;overflow-y:auto}
+.rw{max-width:1320px;margin:0 auto;padding:16px 18px 60px}
+.rtitle{font-family:"Source Serif 4",Georgia,serif;font-size:24px;color:var(--ink)}
+.m{color:var(--mut);font-size:13.5px}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--grn);margin-right:4px;animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.3}}
+.dn{color:var(--red)}
+.rctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:8px 0 14px}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.chip{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:6px 12px;cursor:pointer;font-size:13.5px;min-height:36px}
+.chip.on{background:var(--ink);color:#000;border-color:var(--ink)}.chip.rd.on{background:#ff8f5e;border-color:#ff8f5e}
+#rform{display:flex;gap:6px}#rform input,.rctl select{background:var(--p2);border:1px solid var(--ln);border-radius:6px;padding:8px 10px;font-size:16px;min-height:42px;color:var(--ink)}
+.rkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.rkpi div{background:var(--p);border:1px solid var(--ln);border-radius:10px;padding:12px}.rkpi b{display:block;font-size:26px}.rkpi span{font-size:12.5px;color:var(--mut)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+@media(max-width:1000px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+#rmap{width:100%;display:block;margin-top:6px}
+.rcty{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cty{display:flex;gap:6px;align-items:baseline;background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px}.cty.on{border-color:var(--red)}.cty b{font-size:15px}.cty em{font-style:normal;color:var(--mut)}
+.hb{display:grid;grid-template-columns:80px minmax(0,1fr) 36px;gap:8px;align-items:center;font-size:13px;padding:3px 0}.hb div{height:10px;background:var(--p2);border-radius:5px;overflow:hidden}.hb i{display:block;height:100%;background:var(--blu)}.hb b{text-align:end}
+.hrs{display:flex;align-items:flex-end;gap:3px;height:90px;margin-top:8px}.hrs i{flex:1;background:var(--red);border-radius:2px 2px 0 0;opacity:.85}
+.rlist{display:grid;gap:8px;max-height:720px;overflow-y:auto;margin-top:8px}
+.job,.ev{display:block;background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:10px 12px;color:var(--ink);text-decoration:none}
+.job:hover,.ev:hover{border-color:#555}.job.new{border-color:var(--grn);animation:nw 2s 3}@keyframes nw{50%{background:#10261a}}
+.jt{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}.jt b{font-weight:600;font-size:14.5px}
+.jm{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--mut);margin-top:4px}.bud{color:#fff;font-weight:700;font-size:14px}
+.sk{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.sk i{font-style:normal;font-size:11.5px;border:1px solid var(--ln);border-radius:10px;padding:1px 7px;color:var(--mut)}
+.st{flex:none;font-size:11.5px;border-radius:10px;padding:2px 8px;white-space:nowrap}.st.open{background:#10261a;color:var(--grn)}.st.hired{background:#0f2433;color:var(--blu)}.st.closed{background:#2a1513;color:#ffb1a8}.st.other{background:var(--p);color:var(--mut)}
+.ev{display:grid;gap:3px}.ev em{font-style:normal;font-size:12.5px;color:var(--mut)}.ev .st{justify-self:start}
+.lk{margin:6px 0 0;padding-left:18px;font-size:14px}.lk li{margin:5px 0}.lk a{color:var(--blu)}
+</style>
+<div id="radar" hidden tabindex="-1" aria-label="Радар заказов"></div>
+<!--VENDOR-->
 <div id="test" hidden tabindex="-1" aria-label="Тест профориентации"></div>
 <!--DATA-->
 <script src="data.js"></script>
@@ -305,5 +340,8 @@ window.TH={all,pick,ord,hire,country:()=>C[ci]};
 <!--TEST-->
 <script src="test.js"></script>
 <!--/TEST-->
+<!--RADAR-->
+<script src="radar.js"></script>
+<!--/RADAR-->
 </body>
 </html>
